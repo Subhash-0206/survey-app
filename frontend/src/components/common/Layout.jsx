@@ -23,7 +23,7 @@ export default function Layout() {
         <Toolbar sx={{ gap: 1 }}>
           <PollIcon sx={{ mr: 0.5 }} />
           <Typography variant="h6" component={RouterLink} to="/" sx={{ color: 'inherit', textDecoration: 'none', fontWeight: 700, mr: 2 }}>
-            Survey Application
+            Survey Application-Modified
           </Typography>
           <Button component={NavLink} to="/" end sx={navSx}>My surveys</Button>
           <Button component={NavLink} to="/templates" sx={navSx}>Templates</Button>
