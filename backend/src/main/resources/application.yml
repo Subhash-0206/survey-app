@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: survey-app
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/surveydb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+  profiles:
+    default: dev
+
+server:
+  port: 8080
+  error:
+    include-message: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    access-ttl: ${JWT_ACCESS_TTL:PT15M}
+    refresh-ttl: ${JWT_REFRESH_TTL:P7D}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  admin:
+    email: ${ADMIN_EMAIL:admin@surveyapp.local}
+    password: ${ADMIN_PASSWORD:Admin@12345}
+  cookie:
+    secure: ${COOKIE_SECURE:false}
+  ip-salt: ${IP_SALT:dev-salt}
